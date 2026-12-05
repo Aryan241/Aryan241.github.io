@@ -18,7 +18,7 @@ B.Tech. in Computer Science and Engineering, expected 2029. CGPA 8.49/10 after t
 
 ## Software and data projects
 
-- **[Heimdall](https://github.com/Aryan241/Heimdall)** · Built a React and Three.js dashboard that turns aerial imagery into an interactive 3D terrain view. Across eight Dutch LiDAR test sites, height RMSE was 5.32 m versus 8.37 m for a flat-ground baseline.
+- **[Heimdall](https://github.com/Aryan241/Heimdall)** · Built a React, Next.js and Three.js dashboard that turns aerial imagery into an interactive 3D terrain view and lets users inspect height errors against airborne LiDAR. Across eight Dutch test sites, height RMSE was 5.32 m versus 8.37 m for a flat-ground baseline.
 - **Mine safety measurement prototype** · Developing a Python pipeline for road width, berm height and ponding on synthetic terrain. It exports measurement reports for Streamlit. Designed a PostgreSQL/PostGIS schema for tracking findings across surveys.
 - **[Multi-view object extraction](https://github.com/Aryan241/Clean-Splate)** · Used Grounding DINO, SAM 2 and multi-view voting to isolate objects from 3D Gaussian Splatting scenes. File sizes fell by 46–94% across 12 Nerfbusters scenes.
 
