@@ -11,38 +11,28 @@ redirect_from:
 
 **[Download the full CV (PDF)]({{ base_path }}/files/Aryan_Achary_CV.pdf)**
 
-Education
-======
+## Education
 
-<table>
-  <thead>
-    <tr><th>Qualification</th><th>Institution</th><th>Year</th><th>Score</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>B.Tech (CSE)</td><td>Manipal Institute of Technology, MAHE</td><td>2025–2029 (expected)</td><td>CGPA 8.49 (after 2 semesters)</td></tr>
-    <tr><td>Class XII (CBSE)</td><td>Dalmia Vidya Mandir, Rajgangpur</td><td>2025</td><td>92%</td></tr>
-    <tr><td>Class X (CBSE)</td><td>Dalmia Vidya Mandir, Rajgangpur</td><td>2023</td><td>97.8%</td></tr>
-  </tbody>
-</table>
+**Manipal Institute of Technology, Manipal Academy of Higher Education**
+B.Tech. in Computer Science and Engineering, expected 2029. CGPA 8.49/10 after two semesters.
 
-Research
-======
-* **Auditing private-detail removal in 3D Gaussian Splatting**: research proposal, AAAI-27 Undergraduate Consortium (submitted, decision pending), 2026
-* **Object-landmark correction for dense 3DGS SLAM**: equal-contribution co-author with Om Kumar, manuscript in preparation, 2026
+## Software and data projects
 
-Details on the [research page]({{ base_path }}/research/).
+- **[Heimdall](https://github.com/Aryan241/Heimdall)** · Built a React and Three.js dashboard that turns aerial imagery into an interactive 3D terrain view. Across eight Dutch LiDAR test sites, height RMSE was 5.32 m versus 8.37 m for a flat-ground baseline.
+- **Mine safety measurement prototype** · Developing a Python pipeline for road width, berm height and ponding on synthetic terrain. It exports measurement reports for Streamlit. Designed a PostgreSQL/PostGIS schema for tracking findings across surveys.
+- **[Multi-view object extraction](https://github.com/Aryan241/Clean-Splate)** · Used Grounding DINO, SAM 2 and multi-view voting to isolate objects from 3D Gaussian Splatting scenes. File sizes fell by 46–94% across 12 Nerfbusters scenes.
 
-Projects
-======
-* Training-free distractor removal for 3D Gaussian Splatting (independent project, 2026)
-* Single-image height estimation from aerial imagery (Smart India Hackathon 2026, team project)
+## Research
 
-Leadership
-======
-* Project MANAS, student AI and robotics team of MAHE: mentor 10+ junior members in machine learning and deep learning; run paper discussions
-* e-Yantra robotics competition (IIT Bombay): team lead of a four-person team
+- **Privacy auditing in 3D Gaussian Splatting** · Research proposal on testing whether private content survives visual redaction in shared scene files.
+- **Object landmark correction for 3D Gaussian Splatting SLAM** · Co-authored manuscript (unpublished).
 
-Skills
-======
-* **Languages:** Python, C++, Java
-* **Libraries and tools:** PyTorch, gsplat, OpenSplat, COLMAP, SAM 2, Depth Anything, Transformers, OpenCV, rasterio, Git, Linux
+See the [research page]({{ base_path }}/research/) for methods and results.
+
+## Technical skills
+
+React, Next.js, Three.js, HTML, CSS, Streamlit, PostgreSQL, PostGIS, Python, NumPy, PyTorch, OpenCV, Rasterio, COLMAP, Git and Linux.
+
+## Mentoring
+
+At Project MANAS, I mentor more than ten junior members in machine learning, lead paper discussions, assign coding exercises and review implementations.

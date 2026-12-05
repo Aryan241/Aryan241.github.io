@@ -17,12 +17,9 @@ Research interests
 
 Current work
 ------
-My current project asks whether a private detail edited out of a 3D Gaussian Splatting scene can still be recovered from the scene file. It is my research proposal for the AAAI-27 Undergraduate Consortium (decision pending). More on the [research page](/research/).
+My research asks whether private details remain recoverable from a 3D scene file after visual redaction. I also build tools for extracting objects from 3D scenes and inspecting measurements from aerial imagery. See my [research and projects](/research/).
 
-Elsewhere
-------
-- Member of [Project MANAS](https://projectmanas.in/), the AI and robotics student team of MAHE, where I mentor junior members in machine learning.
-- Team lead in e-Yantra, the robotics competition run by IIT Bombay.
+At [Project MANAS](https://projectmanas.in/), I mentor more than ten junior members in machine learning through paper discussions and coding exercises.
 
 [CV (PDF)](/files/Aryan_Achary_CV.pdf) · [GitHub](https://github.com/Aryan241) · [Email](mailto:aryanachary77@gmail.com)
 
