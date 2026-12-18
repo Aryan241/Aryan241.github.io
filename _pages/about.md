@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Aryan Achary"
+title: null
 author_profile: true
 redirect_from: 
   - /about/
@@ -23,7 +23,7 @@ My current research interests revolve around:
 
 I'm always up for a conversation about anything interesting, technical or otherwise. Feel free to [reach out](mailto:aryanachary77@gmail.com)!
 
-[CV](/files/Aryan_Achary_CV.pdf) · [GitHub](https://github.com/Aryan241) · [Research](/research/)
+[CV](/files/Aryan_Achary_CV.pdf) · [GitHub](https://github.com/Aryan241) · [Research & Projects](/research/)
 
 {% if site.posts.size > 0 %}
 ## Latest Posts

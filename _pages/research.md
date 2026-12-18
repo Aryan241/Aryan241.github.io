@@ -1,37 +1,69 @@
 ---
 layout: archive
-title: "Research"
+title: "Research & Projects"
 permalink: /research/
 author_profile: true
 ---
 
-### Auditing private-detail removal in 3D Gaussian Splatting
-*Research proposal*
+A major chunk of my work currently revolves around 3D Computer Vision, particularly 3D Gaussian Splatting (3DGS). I'm interested in understanding how these representations work, what information they encode and how we can make them more efficient, reliable and privacy-aware.
 
-Tools that redact a private detail from a 3DGS scene are checked by looking at renders. But a 3DGS file stores the positions, sizes, opacities and colours of hundreds of thousands of Gaussians, and many different files produce the same renders. I ask whether a redacted detail can still be recovered from the file, judged against a model retrained on images that never contained it.
+I currently pursue my research as a member of the Research AI subsystem at [Project MANAS](https://projectmanas.in/).
 
-- **Synthetic pilot** (random 256-bit pattern, 9 runs per method): recolouring and fine-tuning made renders unreadable, but the pattern stayed readable from the parameters (bit accuracy 0.92–0.98 per run, against 0.45–0.55 for the retrained model). Selecting Gaussians by rendering contribution, as common 2D-to-3D segmentation methods do, missed about 3% of them, and those still carried the pattern. Rebuilding the whole region reached the retrained model's range, at a cost of about 4 dB patch PSNR.
-- **Real phone capture** (desk with a blank A4 sheet, pattern inserted onto the sheet digitally; 2 seeds × 3 patterns): fine-tuning and the standard densify and opacity-reset clean-up left the pattern readable from the number of Gaussians per cell (0.84–1.00). Only rebuilding the whole region stayed in the retrained model's range on every read-out inside the region; a weak signal just outside the region remained after every repair.
-- **Limits:** one synthetic and one real scene, a known region, and simple hand-made attackers. Next steps are printed patterns, text read by an OCR model, learned attackers, and finding how far beyond the detail the rebuilt region must reach.
+## Research
 
-### Object-landmark correction for dense 3DGS SLAM
-*Co-authored manuscript (unpublished)*
+### Privacy Auditing in 3D Gaussian Splatting
 
-My part was lifting 2D object masks onto the Gaussian map, cleaning them with depth, visibility and multi-view checks, and the evaluation. On a dense 119-frame sequence the cleaned landmark passed the correction guard in 20 of 24 trials (a raw lift: 0 of 24) and cut trajectory error from 0.319 m to 0.144 m. With sparser frame sampling the same correction raised error by 2–24%; the cause is still open.
+*PyTorch · 3D Gaussian Splatting*
 
-Projects
-======
+If you remove a sensitive piece of information from a reconstructed 3D scene, is it actually gone?
 
-### Training-free distractor removal for 3D Gaussian Splatting
-*Independent project, 2026 · [code](https://github.com/Aryan241/Clean-Splate)*
+This is a question I've been exploring lately. While editing a 3DGS scene might make a particular detail disappear from its rendered views, the underlying Gaussian parameters could still retain information about it. This becomes particularly interesting when the scene file itself is shared.
 
-Cleans an already-trained scene without retraining. Grounding DINO and SAM 2 produce text-prompted masks across the capture, and each Gaussian is kept or pruned by a multi-view vote on where its centre projects. On 12 Nerfbusters scenes: 46–94% smaller files and higher PSNR inside the object mask on 11 (measured on 3 sampled training views per scene, not held-out views). The cleanup step takes 1.5–17 s and under 350 MB of memory per scene on a laptop.
+I experimented with different editing strategies across synthetic and real-world captures to investigate how much of the supposedly removed information could be recovered.
 
-### Heimdall · Aerial height estimation and dashboard
-*Smart India Hackathon 2026, ISRO/SAC problem statement, team project · [code](https://github.com/Aryan241/Heimdall)*
+On the synthetic benchmark, fine-tuning and opacity resets allowed **81–94% of the hidden bits** to be recovered. Spatial rebuilding brought this down to **45–55%**, comparable to a model retrained from scratch on clean data, with random guessing at 50%.
 
-I built a dashboard that turns an aerial image into a 3D terrain view and lets users inspect height errors against airborne LiDAR. A 1.72M-parameter decoder on top of a frozen Depth Anything V2 predicts per-pixel scale and shift, turning relative depth into metric height above ground; trained on 16k GAMUS and Dutch LiDAR tiles. On 8 held-out Dutch LiDAR sites: 5.32 m height RMSE (r = 0.67), against 8.37 m for predicting flat ground. Tall buildings and tree canopy are often underestimated.
+### Object Landmark Correction for 3DGS SLAM
 
-### Mine safety measurement prototype
+*PyTorch · OpenCV · SLAM*
 
-I am developing a Python pipeline that checks road width, berm height and ponding on synthetic terrain. It exports cross-sections and flagged measurements for a Streamlit dashboard. I designed a PostgreSQL/PostGIS schema to track findings across surveys.
+Can we use objects within a reconstructed environment as reliable landmarks to correct a camera's estimated trajectory?
+
+My work involved lifting 2D segmentation masks into 3D Gaussian maps and developing depth-consistency and multi-view verification checks to filter out unreliable Gaussians before using these objects as landmarks.
+
+On a densely sampled sequence, we were able to reduce trajectory error from **0.319 m to 0.144 m**. Interestingly, the same approach degraded performance when frames were sampled more sparsely, highlighting the sensitivity of landmark-based correction to frame coverage.
+
+## Projects
+
+### Clean-Splat — Training-Free Multi-View Object Extraction for 3DGS
+
+*OpenSplat · SAM 2.1 · Grounding DINO* · [GitHub](https://github.com/Aryan241/Clean-Splate)
+
+Say you've reconstructed an entire scene using Gaussian Splatting, but all you really care about is that one particular object in it. Do you really need to go through the entire training process again?
+
+Clean-Splat is my attempt at solving this. Given a text prompt and an already trained Gaussian scene, it isolates the object of interest while pruning away the background and unwanted floaters.
+
+The pipeline uses Grounding DINO for text-prompted detection, SAM 2.1 for mask propagation across views, followed by a multi-view voting mechanism to decide which Gaussians to retain.
+
+Across all 12 scenes in the Nerfbusters dataset, Clean-Splat:
+
+- Reduced scene file sizes by **45.6–94.1%**.
+- Improved masked PSNR in **11 out of 12 scenes** on sampled training views.
+- Pruned each scene in **1.5–17.2 seconds**, without any additional training.
+
+### Heimdall — Single-View Aerial Height Estimation & 3D Reconstruction
+
+*PyTorch · Depth Anything V2 · Next.js · Three.js* · [GitHub](https://github.com/Aryan241/Heimdall)
+
+How much of the third dimension can we recover from a single aerial image?
+
+Built as part of a team project for Smart India Hackathon 2026, Heimdall explores the problem of estimating metric heights and reconstructing 3D environments from aerial imagery.
+
+I designed and trained a 1.72M-parameter multi-scale DPT decoder on top of a frozen Depth Anything V2 backbone, using 16,004 image tiles from the GAMUS and Dutch AHN LiDAR datasets.
+
+The model achieved:
+
+- **4.74 m RMSE** on 703 held-out GAMUS tiles, against an 8.59 m baseline.
+- **5.32 m RMSE** across eight held-out Dutch LiDAR sites, against an 8.37 m baseline.
+
+I also worked on integrating Copernicus DEM data, ground control point calibration and textured 3D mesh generation into an interactive Next.js and Three.js viewer.
