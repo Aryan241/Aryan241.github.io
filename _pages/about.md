@@ -7,20 +7,33 @@ redirect_from:
   - /about.html
 ---
 
-I’m a second-year computer science undergraduate at Manipal Institute of Technology, MAHE, graduating in 2029. I work on 3D computer vision, with an interest in what 3D scene files retain and how to measure it.
+Hey there! I'm a second year Computer Science and Engineering student at Manipal Institute of Technology, Manipal, Karnataka. Machine Learning and AI in general is what I'm deeply passionate about. Currently in the process of breaking the ice and exploring as much as I can across different fields of Computer Science, cuz what's fun without a little randomness.
 
-## Research and projects
+I'm currently a part of the Research AI subsystem at [Project MANAS](https://projectmanas.in/), the official AI and Robotics team of MAHE. A good chunk of my time here goes into exploring the world of 3D Computer Vision, particularly 3D Gaussian Splatting. Lately, I've been quite intrigued by how we can reconstruct, manipulate and compress 3D scenes, and just how much information these representations actually retain.
 
-- **Privacy in 3D Gaussian Splatting.** My research proposal asks whether a private detail remains recoverable from a scene file after it disappears from rendered views. I also co-authored an unpublished study on using object landmarks to correct camera trajectories.
-- **Heimdall.** I built a dashboard that turns aerial imagery into an interactive 3D terrain view and lets users inspect height errors against airborne LiDAR at eight Dutch test sites.
-- **3D object extraction.** I used Grounding DINO, SAM 2 and voting across camera views to isolate objects in Gaussian scenes. The resulting scene files were 46–94% smaller across 12 Nerfbusters scenes.
-- **Mine safety measurement prototype.** I’m developing a Python pipeline to measure haul-road widths, check berm heights and map ponding on synthetic terrain.
+I also mentor 30+ juniors at Project MANAS in Machine Learning and Computer Vision. Somewhere in between reading papers, conducting discussions and going through their implementations, I end up learning quite a bit myself.
 
-[Read more about my research and projects](/research/).
+My current research interests revolve around:
 
-At [Project MANAS](https://projectmanas.in/), I mentor more than ten junior members in machine learning. I lead paper discussions, assign coding exercises and review implementations.
+- 3D Computer Vision and Reconstruction
+- 3D Gaussian Splatting
+- Scene Compression and Pruning
+- Simultaneous Localization and Mapping (SLAM)
+- Representation Learning
 
-[CV (PDF)](/files/Aryan_Achary_CV.pdf) · [GitHub](https://github.com/Aryan241) · [Email](mailto:aryanachary77@gmail.com)
+I'm always up for a conversation about anything interesting, technical or otherwise. Feel free to [reach out](mailto:aryanachary77@gmail.com)!
+
+[CV](/files/Aryan_Achary_CV.pdf) · [GitHub](https://github.com/Aryan241) · [Research](/research/)
+
+{% if site.posts.size > 0 %}
+## Latest Posts
+
+<ul>
+{% for post in site.posts limit:3 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
 
 <script>
   console.log("%c🛑 WAIT A MINUTE!", "color: red; font-size: 30px; font-weight: bold;");
